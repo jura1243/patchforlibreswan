@@ -1,0 +1,15 @@
+diff --git a/PKGBUILD b/PKGBUILD
+index 2f5ab6f..6f9aa0c 100644
+--- a/PKGBUILD
++++ b/PKGBUILD
+@@ -84,8 +84,10 @@ build() {
+   cd "${_srcdir}"
+ 
+   # Disable preprocessor warnings, because the build failed with GCC 13.2
++  # Disable maybe-uninitialized errors (false positives with LTO)
+   local _cf=(
+     -Wp,-w
++    -Wno-error=maybe-uninitialized
+   )
+ 
+   CFLAGS="${CFLAGS} ${_cf[*]}" \
